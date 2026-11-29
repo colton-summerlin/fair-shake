@@ -74,6 +74,7 @@ Put your Firebase web config in [`src/firebase-config.js`](src/firebase-config.j
 - On-device inference needs desktop Chrome 139+ with Gemini Nano. Other browsers use the cloud.
 - The model can misread a note. Every field is shown and the draft is editable before anything is sent.
 - No real messages are sent, and no phone system integration is included in this version.
+- Cloud-path prompts go to the Gemini Developer API free tier, and Google's pricing page says free-tier content may be used to improve its products. The demo uses only fictional callers. A real shop should use a paid tier or keep notes on-device.
 - No customers or usage are claimed. This is a new project built for #BuildHybridAI 2026.
 
 ## Repo map

@@ -1,0 +1,20 @@
+{
+  "name": "fair-shake",
+  "version": "0.1.0",
+  "description": "Every missed call gets a straight answer. Hybrid on-device/cloud AI for Texas trade shops, built on Firebase AI Logic.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/prices.test.mjs",
+    "serve": "npm run build && cd site && python3 -m http.server 5173",
+    "extract": "python3 tools/extract_trc.py data/trc-slugs.txt data/prices.json"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

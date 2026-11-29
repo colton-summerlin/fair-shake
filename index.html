@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair Shake: every missed call gets a straight answer</title>
+<meta name="description" content="Fair Shake turns a Texas trade shop's missed call into an honest reply with a callback time and a published price range. Hybrid AI with Firebase AI Logic: Gemini Nano on-device, Gemini in the cloud when needed.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+<div class="layout">
+  <aside class="side">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i></span>Fair Shake</div>
+    <p class="tag">Every missed call gets a straight answer.</p>
+    <div class="status" id="status"></div>
+    <div class="q" id="shopLabel">Missed today</div>
+    <div id="calls" class="calls"></div>
+    <button class="linkbtn" id="newCallBtn">+ Paste a new missed call</button>
+    <details class="settings">
+      <summary>Shop settings</summary>
+      <label>Shop name<input id="sName"></label>
+      <label>Sign-off<input id="sShort"></label>
+      <label>Voice<textarea id="sVoice" rows="2"></textarea></label>
+      <label>Next openings (one per line)<textarea id="sOpen" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" id="sRanges"> Show typical price ranges in replies</label>
+      <label>AI routing
+        <select id="sMode">
+          <option value="auto">Auto: on-device first, cloud for long customer history</option>
+          <option value="prefer_on_device">Always prefer on-device</option>
+          <option value="prefer_in_cloud">Always prefer cloud</option>
+        </select>
+      </label>
+      <button class="btn small" id="saveShop">Save</button> <span class="muted" id="saveNote"></span>
+    </details>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<footer class="foot">Fair Shake by Summerlin Automation · price ranges from <a href="https://texasrepaircosts.com" target="_blank" rel="noopener">Texas Repair Costs</a> · demo shop and callers are fictional · <a href="https://github.com/colton-summerlin/fair-shake" target="_blank" rel="noopener">source</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

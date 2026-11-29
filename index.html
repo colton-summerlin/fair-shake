@@ -2,23 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fair Shake: every missed call gets a straight answer</title>
-<meta name="description" content="Fair Shake turns a Texas trade shop's missed call into an honest reply with a callback time and a published price range. Hybrid AI with Firebase AI Logic: Gemini Nano on-device, Gemini in the cloud when needed.">
+<meta name="description" content="Fair Shake turns a Texas trade shop's missed call into an honest reply with a callback time and a published, cited price range. Hybrid AI with Firebase AI Logic: Gemini Nano on-device, Gemini in the cloud when needed.">
+<meta name="theme-color" content="#14110F">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="banner" class="banner" hidden></div>
+<div class="sky" aria-hidden="true"></div>
+<div id="banner" class="banner" role="status" hidden></div>
 <div class="layout">
-  <aside class="side">
-    <div class="brand"><span class="mark" aria-hidden="true"><i></i></span>Fair Shake</div>
+  <aside class="rail">
+    <div class="brand"><span class="otto" id="ottoMark" aria-hidden="true"><i></i><b></b></span><span>Fair&nbsp;Shake</span></div>
     <p class="tag">Every missed call gets a straight answer.</p>
-    <div class="status" id="status"></div>
+    <div class="status" id="status" aria-live="polite"></div>
     <div class="q" id="shopLabel">Missed today</div>
-    <div id="calls" class="calls"></div>
+    <div id="calls" class="calls" role="list"></div>
     <button class="linkbtn" id="newCallBtn">+ Paste a new missed call</button>
     <details class="settings">
       <summary>Shop settings</summary>
@@ -39,7 +41,7 @@
   </aside>
   <main class="main" id="main"></main>
 </div>
-<footer class="foot">Fair Shake by Summerlin Automation · price ranges from <a href="https://texasrepaircosts.com" target="_blank" rel="noopener">Texas Repair Costs</a> · demo shop and callers are fictional · <a href="https://github.com/colton-summerlin/fair-shake" target="_blank" rel="noopener">source</a></footer>
+<footer class="foot">Fair Shake by Summerlin Automation · price ranges from <a href="https://texasrepaircosts.com" target="_blank" rel="noopener">Texas Repair Costs</a> · demo shop and callers are fictional · <a href="https://github.com/colton-summerlin/fair-shake" target="_blank" rel="noopener">source (Apache-2.0)</a></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

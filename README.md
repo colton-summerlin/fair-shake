@@ -30,7 +30,7 @@ Every AI step shows which path actually ran (`response.inferenceSource`: `ON_DEV
 ## Firebase products used
 
 - **Firebase AI Logic** (`firebase/ai`): `getAI` + `GoogleAIBackend`, `getGenerativeModel` with `mode: InferenceMode.PREFER_ON_DEVICE` / `PREFER_IN_CLOUD`, `initializeDeviceModel()` on the first click, structured JSON output (`responseSchema` in the cloud, `responseConstraint` on-device), `inferenceSource` for the path label. See [`src/ai.js`](src/ai.js).
-- **Firebase App Check**: reCAPTCHA v3 provider on the hosted demo, debug provider on localhost. AI Logic enforces App Check.
+- **Firebase App Check**: initialized on every load (reCAPTCHA v3 provider on the hosted demo, debug provider on localhost), and every AI request carries the App Check header. **Honest note:** as of Nov 2026 the Firebase console no longer accepts classic reCAPTCHA v3 secrets for new App Check registrations. It only offers reCAPTCHA Enterprise (Fraud Defense), which needs a Cloud billing account. To keep this demo at zero cost, App Check for AI Logic runs in **monitoring (unenforced) mode**. The code is fail-soft: a failed attestation logs a warning and doesn't block the request. A production deployment should register reCAPTCHA Enterprise and turn enforcement on, with no code change beyond the provider class.
 - **Firebase Authentication** (anonymous) and **Cloud Firestore**: the shop profile (name, voice, openings, ranges on/off) and returning-customer notes, per anonymous user. Falls back to `localStorage` if Firestore isn't enabled. See [`src/store.js`](src/store.js) and [`firestore.rules`](firestore.rules).
 
 ## Try it (judges)
@@ -58,7 +58,7 @@ Put your Firebase web config in [`src/firebase-config.js`](src/firebase-config.j
 1. Create a Firebase project (Spark plan, no billing account). Google Analytics isn't needed.
 2. **AI Services → AI Logic → Get started → Gemini Developer API.** This enables `generativelanguage.googleapis.com` and `firebasevertexai.googleapis.com` and enforces App Check for AI Logic.
 3. **Project settings → Your apps → Web app**: register it and copy the config into `src/firebase-config.js`.
-4. **App Check**: register the web app with **reCAPTCHA v3**. Create a v3 key at https://www.google.com/recaptcha/admin for your demo domain, paste the *secret* into Firebase, and put the *site key* in `appCheckSiteKey`.
+4. **App Check**: register the web app with an attestation provider. Classic reCAPTCHA v3 is no longer accepted in the console (Nov 2026), and reCAPTCHA Enterprise needs billing. For a zero-cost demo, set Firebase AI Logic to *Unenforced* (monitoring) on Security → App Check → APIs. For production, register reCAPTCHA Enterprise, swap `ReCaptchaV3Provider` for `ReCaptchaEnterpriseProvider` in `src/ai.js`, and enforce.
 5. **Authentication → Sign-in method → Anonymous → Enable.** Add the demo domain under Authentication → Settings → Authorized domains.
 6. **Firestore Database → Create database** (production mode). Then publish [`firestore.rules`](firestore.rules).
 

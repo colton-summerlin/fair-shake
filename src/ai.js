@@ -6,6 +6,7 @@ import { firebaseConfig, appCheckSiteKey, cloudModel, isConfigured } from "./fir
 import { JOBS, ISSUES } from "./prices.js";
 
 export let app = null;
+export let appCheckState = "off";
 let models = null;
 
 // Languages we ask the on-device model to support (Chrome Prompt API accepts en, es, ja, de, fr).
@@ -43,11 +44,13 @@ export function initFirebase() {
   if (!isConfigured) return false;
   app = initializeApp(firebaseConfig);
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
-  if (local || appCheckSiteKey.includes("REPLACE_ME")) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-  initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(appCheckSiteKey.includes("REPLACE_ME") ? "debug" : appCheckSiteKey),
-    isTokenAutoRefreshEnabled: true,
-  });
+  if (local) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+  // Fail-soft: if App Check can't attest, the AI SDK still sends the request (with a warning).
+  // With enforcement off (monitoring mode) the request succeeds; with enforcement on it would be rejected.
+  try {
+    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(appCheckSiteKey), isTokenAutoRefreshEnabled: true });
+    appCheckState = "on (monitoring)";
+  } catch (e) { console.warn("App Check init failed", e); appCheckState = "failed to start"; }
   const ai = getAI(app, { backend: new GoogleAIBackend() });
   const make = (mode, extra = {}) => getGenerativeModel(ai, {
     mode,

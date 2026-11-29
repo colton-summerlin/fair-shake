@@ -46,7 +46,7 @@ The read step returns structured fields, so the price lookup is plain code again
 
 ## Security
 
-- The Firebase web config isn't secret. The Gemini API is protected by App Check enforcement (reCAPTCHA v3 on the hosted demo).
+- The Firebase web config isn't secret. App Check (reCAPTCHA v3 provider) is initialized, but for this zero-cost demo AI Logic runs it in monitoring mode, so it doesn't block requests. The Spark plan's free-tier quotas cap any abuse at no cost. Production should use reCAPTCHA Enterprise with enforcement on.
 - No debug token is committed or shipped.
 - No message is sent by the app. The sms: link leaves the recipient blank for the fictional demo numbers.
 

@@ -14,7 +14,7 @@ There's no chat window. It's one call card per missed call.
 > Live demo: https://fair-shake.summerlinautomation.workers.dev
 > The demo shop (Mesquite Creek Home Services) and all callers are fictional.
 
-![Design target for the call card](docs/design-target.png)
+![Fair Shake drafting a real Spanish reply (cloud path, live site)](docs/screenshot.png)
 
 ## Why hybrid inference is the point
 

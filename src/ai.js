@@ -1,7 +1,7 @@
 // Firebase AI Logic hybrid inference: Gemini Nano in Chrome when available, cloud Gemini otherwise.
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
-import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, Schema } from "firebase/ai";
+import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, InferenceSource, Schema } from "firebase/ai";
 import { firebaseConfig, appCheckSiteKey, cloudModel, isConfigured } from "./firebase-config.js";
 import { JOBS, ISSUES } from "./prices.js";
 
@@ -87,7 +87,9 @@ async function run(model, prompt) {
   const result = await model.generateContent(prompt);
   return {
     text: result.response.text(),
-    source: result.response.inferenceSource || "UNKNOWN", // "ON_DEVICE" | "IN_CLOUD"
+    // SDK values are InferenceSource.ON_DEVICE ("on_device") / IN_CLOUD ("in_cloud").
+    source: result.response.inferenceSource === InferenceSource.ON_DEVICE ? "ON_DEVICE"
+      : result.response.inferenceSource === InferenceSource.IN_CLOUD ? "IN_CLOUD" : "UNKNOWN",
     ms: Math.round(performance.now() - t0),
   };
 }
@@ -103,6 +105,7 @@ Return only JSON with these fields: callerName, city, job, issue, urgency, langu
 job must be one of: ${JOBS.join(", ")}.
 issue must be one of the issues for that job: ${Object.entries(ISSUES).map(([j, is]) => `${j}: ${is.join("|")}`).join("; ")}.
 urgency: "urgent" if there is no cooling/heat with vulnerable people, active water damage, or they ask for today; "soon" if they ask for tomorrow or this week; otherwise "routine".
+Pick issue by the symptom the caller reports, not the suspected cause: water coming in, a ceiling stain or dripping is "leak"; use "storm_damage" only for visible damage such as torn-off shingles or hail dents.
 language: "es" if the note is mostly Spanish, else "en".
 Note: """${note}"""`;
   const r = await run(models[mode].read, prompt);
@@ -123,10 +126,10 @@ Facts you may use, and nothing else:
 - Urgency: ${call.urgency}
 - Callback time to offer: ${slot}
 - ${price}
-${history?.length ? `- Customer history (mention one relevant detail briefly):\n${history.map((h) => "  * " + h).join("\n")}` : ""}
+${history?.length ? `- Customer history (mention one relevant detail briefly, in its own sentence; do not link it to the price or imply a cause):\n${history.map((h) => "  * " + h).join("\n")}` : ""}
 Rules: under 420 characters. Apologize briefly for missing the call. Offer the callback time and ask them to confirm.
 If you mention the price range, add that the exact price is confirmed in writing before any work starts.
 Do not invent technician names, discounts, guarantees, phone numbers or diagnoses. No emojis, no hashtags.
-Sign off with "- ${shop.shortName}". Output only the message text.`;
+End with a blank line, then sign off with "- ${shop.shortName}". Output only the message text.`;
   return run(models[mode].write, prompt);
 }

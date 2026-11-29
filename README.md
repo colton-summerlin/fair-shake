@@ -36,12 +36,12 @@ Every AI step shows which path actually ran (`response.inferenceSource`: `ON_DEV
 ## Try it (judges)
 
 1. Open the live demo in **desktop Chrome 139 or newer**.
-2. Click **Maria · El Paso**, then **Draft reply**. Check the step labels (on this device / in the cloud), the El Paso AC range bar with its sources, and the draft.
+2. Maria (El Paso) is preselected: click **Write my reply**. Watch the three steps fill in: 1 Missed call (path label: on this device / in the cloud), 2 Fair price (the El Paso AC range with its sources), 3 Reply (the draft in a phone preview).
 3. Click **Don Ernesto · San Antonio**. The note is in Spanish, so the reply is in Spanish. There's no San Antonio water-heater page, so the range is labeled *Texas statewide*.
 4. Click **Jordan · Lubbock (returning)**. Customer history is attached, so the reply step prefers the cloud and mentions one relevant past visit.
 5. Optional, offline test: with Gemini Nano downloaded (see below), turn off Wi-Fi and draft again.
 
-To enable Gemini Nano in Chrome: Chrome 139+ on desktop, enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, and restart. The first click on **Draft reply** starts the model download (several minutes). Until it finishes, drafts use the cloud.
+To enable Gemini Nano in Chrome: Chrome 139+ on desktop, enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, and restart. The first click on **Write my reply** starts the model download (several minutes). Until it finishes, drafts use the cloud.
 
 ## Run locally
 
@@ -81,7 +81,7 @@ Put your Firebase web config in [`src/firebase-config.js`](src/firebase-config.j
 
 ```
 index.html, styles.css, favicon.svg   UI shell and visual system
-src/main.js        call card UI and the read → look up → write pipeline
+src/main.js        3-step UI (missed call → fair price → reply) and the read → look up → write flow
 src/ai.js          Firebase AI Logic hybrid models, App Check, prompts, schemas
 src/prices.js      deterministic range lookup (no AI)
 src/store.js       Anonymous Auth + Firestore (localStorage fallback)

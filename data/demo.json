@@ -5,23 +5,51 @@
     "shortName": "Mesquite Creek",
     "trades": "AC, heating, plumbing and roofing",
     "voice": "Friendly, plain-spoken, short. First names. No exclamation marks.",
-    "openings": ["today 4:00-6:00 PM", "tomorrow 8:00-10:00 AM", "tomorrow 1:00-3:00 PM"],
+    "openings": [
+      "today 4:00-6:00 PM",
+      "tomorrow 8:00-10:00 AM",
+      "tomorrow 1:00-3:00 PM"
+    ],
     "showRanges": true
   },
   "calls": [
-    {"id": "maria", "name": "Maria", "phone": "(915) 555-0142", "time": "2:14 PM",
-     "note": "Missed call from Maria in El Paso. AC is blowing warm air since this morning, she has a baby at home and wants someone today."},
-    {"id": "ernesto", "name": "Don Ernesto", "phone": "(210) 555-0187", "time": "1:02 PM",
-     "note": "Llamada perdida de Don Ernesto en San Antonio. El calentador de agua está goteando por abajo y ya no sale agua caliente. Pregunta si pueden venir mañana."},
-    {"id": "priya", "name": "Priya", "phone": "(713) 555-0110", "time": "12:20 PM",
-     "note": "Voicemail from Priya in Houston: after last night's storm there's a water stain spreading on the bedroom ceiling, roof is about 12 years old. Not dripping right now."},
-    {"id": "jordan", "name": "Jordan", "phone": "(806) 555-0133", "time": "11:40 AM",
-     "note": "Jordan from Lubbock called back. Outdoor AC unit is rattling loud again and the house is warming up.",
-     "returning": true,
-     "history": [
-       "2026-10-14: Fall tune-up. Replaced dirty filter. Outdoor fan blade slightly bent, customer declined fan motor replacement for now (quoted separately).",
-       "2026-06-02: AC not cooling. Replaced run capacitor. Customer prefers texts after 5 PM.",
-       "Equipment: 3-ton split system, installed about 2014. Gate code on file."
-     ]}
+    {
+      "id": "maria",
+      "name": "Maria",
+      "phone": "(915) 555-0142",
+      "time": "2:14 PM",
+      "note": "Missed call from Maria in El Paso. AC is blowing warm air since this morning, she has a baby at home and wants someone today.",
+      "hint": "AC · El Paso"
+    },
+    {
+      "id": "ernesto",
+      "name": "Don Ernesto",
+      "phone": "(210) 555-0187",
+      "time": "1:02 PM",
+      "note": "Llamada perdida de Don Ernesto en San Antonio. El calentador de agua está goteando por abajo y ya no sale agua caliente. Pregunta si pueden venir mañana.",
+      "hint": "Water heater"
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "phone": "(713) 555-0110",
+      "time": "12:20 PM",
+      "note": "Voicemail from Priya in Houston: after last night's storm there's a water stain spreading on the bedroom ceiling, roof is about 12 years old. Not dripping right now.",
+      "hint": "Roof · Houston"
+    },
+    {
+      "id": "jordan",
+      "name": "Jordan",
+      "phone": "(806) 555-0133",
+      "time": "11:40 AM",
+      "note": "Jordan from Lubbock called back. Outdoor AC unit is rattling loud again and the house is warming up.",
+      "returning": true,
+      "history": [
+        "2026-10-14: Fall tune-up. Replaced dirty filter. Outdoor fan blade slightly bent, customer declined fan motor replacement for now (quoted separately).",
+        "2026-06-02: AC not cooling. Replaced run capacitor. Customer prefers texts after 5 PM.",
+        "Equipment: 3-ton split system, installed about 2014. Gate code on file."
+      ],
+      "hint": "AC · Lubbock"
+    }
   ]
 }
